@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curtle Launcher — Minecraft: Java Edition on Android</title>
+  <meta name="description" content="Curtle Launcher is a modern, open-source Minecraft: Java Edition launcher for Android — a collaboration between VivxKumar07 (Cubiq Launcher) and Endiq (Turtle Launcher)." />
+  <meta name="theme-color" content="#0e1011" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Curtle Launcher — Minecraft: Java Edition on Android" />
+  <meta property="og:description" content="Built by VivxKumar07 & Endiq with MobileGlues, LTW, Java 8–25, Fabric/Forge/NeoForge, and Terracotta multiplayer." />
+  <meta property="og:image" content="assets/hero-artwork.jpg" />
+
+  <link rel="icon" type="image/png" href="assets/logo-round.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar" id="navbar">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Curtle Launcher Home">
+        <img src="logo.png" alt="Curtle Launcher" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">Curtle Launcher</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#collab">Collab</a>
+        <a href="#screenshots">Screens</a>
+        <a href="#features">Specs</a>
+        <a href="#renderers">Renderers</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="https://github.com/Endiq-jar/CurtleLauncher" target="_blank" rel="noopener noreferrer" class="nav-gh hide-sm">GitHub</a>
+        <a href="#download" class="mc-btn mc-btn-sm">Download</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Hero with Bespoke Voxel Artwork -->
+    <section class="hero">
+      <div class="hero-art" style="background-image: url('assets/hero-artwork.jpg');" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-brand-row">
+            <img src="logo.png" alt="Curtle Launcher Icon" class="hero-icon" width="56" height="56" />
+            <div class="hero-brand-meta">
+              <span class="mono hero-kicker">CUBIQ × TURTLE COLLABORATION</span>
+              <span class="hero-subtag">Minecraft: Java Edition for Android</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title">
+            YOUR WORLD.<br />
+            YOUR DEVICE.<br />
+            <span class="accent">CURTLE.</span>
+          </h1>
+
+          <p class="hero-desc">
+            A fast, customizable Android launcher for Minecraft: Java Edition — built together by
+            <a href="https://github.com/VivxKumar07" target="_blank" rel="noopener noreferrer">VivxKumar07</a>
+            (Cubiq Launcher) and
+            <a href="https://github.com/Endiq-jar" target="_blank" rel="noopener noreferrer">Endiq</a>
+            (Turtle Launcher).
+          </p>
+
+          <div class="hero-actions">
+            <a href="#download" class="mc-btn mc-btn-lg">
+              <span>Download APK</span>
+            </a>
+            <a href="https://github.com/Endiq-jar/CurtleLauncher" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-dark mc-btn-lg">
+              <span>Source on GitHub</span>
+            </a>
+          </div>
+
+          <p class="hero-meta-line mono">
+            <span id="heroVersion">v4</span> · Android 8.0+ · Java 8 / 17 / 21 / 25 · GPL-3.0
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collaboration -->
+    <section class="section" id="collab">
+      <div class="container">
+        <div class="collab-row">
+          <div class="collab-copy">
+            <span class="section-label mono">01 / COLLABORATION</span>
+            <h2>Cubiq Launcher meets Turtle Launcher</h2>
+            <p>
+              Curtle combines Cubiq's Java 25 runtime pipeline, renderer flexibility, and control presets with
+              Turtle's Material Design 3 interface, Shizuku power-tools, and Terracotta multiplayer — unified in one open-source codebase.
+            </p>
+          </div>
+
+          <div class="collab-cards">
+            <a href="https://github.com/VivxKumar07" target="_blank" rel="noopener noreferrer" class="creator-link">
+              <div class="creator-badge">V</div>
+              <div>
+                <strong>VivxKumar07</strong>
+                <span>Developer of Cubiq Launcher</span>
+              </div>
+            </a>
+            <a href="https://github.com/Endiq-jar" target="_blank" rel="noopener noreferrer" class="creator-link">
+              <div class="creator-badge creator-badge-alt">E</div>
+              <div>
+                <strong>Endiq (Endiq-jar)</strong>
+                <span>Developer of Turtle Launcher</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Showcase (Generated from CurtleLauncher XML Layouts) -->
+    <section class="section section-border" id="screenshots">
+      <div class="container">
+        <div class="renderer-header">
+          <div>
+            <span class="section-label mono">02 / INTERFACE</span>
+            <h2>Inside Curtle Launcher</h2>
+          </div>
+
+          <div class="filter-tabs shot-tabs" role="tablist" aria-label="Launcher screens">
+            <button class="filter-btn active" data-shot="home" type="button">Home</button>
+            <button class="filter-btn" data-shot="mods" type="button">Mods &amp; Shaders</button>
+            <button class="filter-btn" data-shot="video" type="button">Video &amp; Renderers</button>
+            <button class="filter-btn" data-shot="terracotta" type="button">Terracotta LAN</button>
+          </div>
+        </div>
+
+        <div class="shot-stage">
+          <div class="shot-frame">
+            <img id="shotImage" src="assets/screenshots/home.png" alt="Curtle Launcher Home Screen" width="1280" height="720" />
+          </div>
+          <div class="shot-caption-bar">
+            <span id="shotTitle" class="mono">fragment_launcher.xml · Home &amp; Quick Launch</span>
+            <span id="shotDesc">Left navigation rail, full-bleed artwork, active instance selector, and Terracotta shortcut.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Specs / Features -->
+    <section class="section section-border" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label mono">03 / CAPABILITIES</span>
+          <h2>Built for Modded &amp; Vanilla Java Edition</h2>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-block">
+            <div class="spec-key mono">MOD LOADERS</div>
+            <h3>Fabric, Quilt, Forge, NeoForge &amp; Cleanroom</h3>
+            <p>Create isolated game instances across Release, Snapshot, Beta, and Alpha versions with built-in mod, shader, resource pack, datapack, and world management.</p>
+          </div>
+
+          <div class="spec-block">
+            <div class="spec-key mono">JAVA RUNTIMES</div>
+            <h3>OpenJDK 8, 17, 21 &amp; 25</h3>
+            <p>Download compatible Java runtimes with package-signature checks, configure custom JVM arguments per instance, and rely on automatic memory guardrails.</p>
+          </div>
+
+          <div class="spec-block">
+            <div class="spec-key mono">INTERFACE</div>
+            <h3>Material Design 3 &amp; Dark Mode Pack</h3>
+            <p>Dynamic themes, custom backgrounds, UI scaling, smooth screen transitions, and a bundled in-game Dark Mode resource pack toggled from the Debug tab.</p>
+          </div>
+
+          <div class="spec-block">
+            <div class="spec-key mono">MULTIPLAYER</div>
+            <h3>Friends &amp; LAN via Terracotta</h3>
+            <p>Host or join Minecraft LAN worlds with friends directly from the home screen using Terracotta over EasyTier — no port forwarding needed.</p>
+          </div>
+
+          <div class="spec-block">
+            <div class="spec-key mono">ACCOUNTS &amp; WARDROBE</div>
+            <h3>Microsoft, Ely.by, Battly &amp; Offline</h3>
+            <p>Switch between account providers and customize your in-game look with the built-in Skin &amp; Cape Manager.</p>
+          </div>
+
+          <div class="spec-block">
+            <div class="spec-key mono">DIAGNOSTICS &amp; SYSTEM</div>
+            <h3>Shizuku, Discord RPC &amp; Self-Heal</h3>
+            <p>Optional Shizuku/Sui support for Android 14+ phantom-process handling and priority boosts, plus live launch logs, <code>mclo.gs</code> sharing, Discord Rich Presence, and Beryllium.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Renderers -->
+    <section class="section section-border" id="renderers">
+      <div class="container">
+        <div class="renderer-header">
+          <div>
+            <span class="section-label mono">04 / RENDERERS</span>
+            <h2>Graphics Pipeline &amp; Plugins</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter renderers">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="modern" type="button">Modern</button>
+            <button class="filter-btn" data-filter="vulkan" type="button">Vulkan / Mesa3D</button>
+            <button class="filter-btn" data-filter="classic" type="button">GL4ES / Plugins</button>
+          </div>
+        </div>
+
+        <div class="renderer-table" id="rendererGrid">
+          <div class="renderer-row" data-category="modern">
+            <div class="r-name">MobileGlues</div>
+            <div class="r-desc">High-performance OpenGL ES translation for modern Minecraft, Sodium, and shaders.</div>
+            <div class="r-tag mono">Recommended</div>
+          </div>
+
+          <div class="renderer-row" data-category="modern">
+            <div class="r-name">LTW Renderer</div>
+            <div class="r-desc">Large Thin Wrapper with real EGL support and broad mod compatibility.</div>
+            <div class="r-tag mono">Stable</div>
+          </div>
+
+          <div class="renderer-row" data-category="vulkan">
+            <div class="r-name">Freedreno / Turnip</div>
+            <div class="r-desc">Hardware-accelerated Mesa3D / Zink driver path for Snapdragon Adreno GPUs.</div>
+            <div class="r-tag mono">Adreno</div>
+          </div>
+
+          <div class="renderer-row" data-category="classic">
+            <div class="r-name">HolyGL4ES</div>
+            <div class="r-desc">Optimized GL4ES with JNI batching, cached references, and native object pooling.</div>
+            <div class="r-tag mono">Fast</div>
+          </div>
+
+          <div class="renderer-row" data-category="vulkan">
+            <div class="r-name">VGPU &amp; VirGL</div>
+            <div class="r-desc">Mesa3D virtual GPU backends with persistent shader caching between launches.</div>
+            <div class="r-tag mono">Mesa3D</div>
+          </div>
+
+          <div class="renderer-row" data-category="classic">
+            <div class="r-name">APK Renderer Plugins</div>
+            <div class="r-desc">Install external APK or local renderer plugins directly inside the Renderer Manager.</div>
+            <div class="r-tag mono">Extensible</div>
+          </div>
+        </div>
+
+        <!-- Interactive Which Renderer Helper -->
+        <div class="helper-box">
+          <div class="helper-controls">
+            <div class="helper-group">
+              <span class="helper-label mono">YOUR GPU</span>
+              <div class="helper-pills" id="gpuPills">
+                <button class="filter-btn active" data-gpu="adreno" type="button">Adreno (Snapdragon)</button>
+                <button class="filter-btn" data-gpu="mali" type="button">Mali / Dimensity / Other</button>
+              </div>
+            </div>
+            <div class="helper-group">
+              <span class="helper-label mono">YOUR GOAL</span>
+              <div class="helper-pills" id="goalPills">
+                <button class="filter-btn active" data-goal="shaders" type="button">Shaders &amp; Modern</button>
+                <button class="filter-btn" data-goal="fps" type="button">Max FPS</button>
+                <button class="filter-btn" data-goal="modpacks" type="button">Legacy / Modpacks</button>
+              </div>
+            </div>
+          </div>
+          <div class="helper-result">
+            <span class="helper-label mono">RECOMMENDED SETUP</span>
+            <strong id="helperRec">MobileGlues · OpenJDK 21</strong>
+            <span id="helperReason">Best balance of Sodium/Iris shader compatibility and modern OpenGL ES performance.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section section-border" id="download">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label mono">05 / DOWNLOAD</span>
+          <h2>Get Curtle Launcher for Android</h2>
+          <p id="releaseSubtitle">Choose your device architecture or browse releases on GitHub.</p>
+        </div>
+
+        <div class="release-notes-bar" id="releaseNotesBar">
+          <div class="release-notes-meta mono">
+            <span id="releaseBadge">Latest: v4</span>
+            <span id="releaseDate">Open Source · GPL-3.0</span>
+          </div>
+          <p id="releaseNotesText">Includes MobileGlues, LTW, Java 8–25 runtimes, Terracotta multiplayer, and optional Shizuku support.</p>
+        </div>
+
+        <div class="arch-grid">
+          <a href="https://github.com/Endiq-jar/CurtleLauncher/releases" target="_blank" rel="noopener noreferrer" class="arch-card arch-primary">
+            <div class="arch-top">
+              <span class="arch-name mono">arm64-v8a</span>
+              <span class="arch-badge mono" data-size>Recommended</span>
+            </div>
+            <p>Modern 64-bit phones &amp; tablets (Snapdragon, Dimensity, Tensor, Exynos)</p>
+            <span class="arch-cta">Download APK →</span>
+          </a>
+
+          <a href="https://github.com/Endiq-jar/CurtleLauncher/releases" target="_blank" rel="noopener noreferrer" class="arch-card">
+            <div class="arch-top">
+              <span class="arch-name mono">armeabi-v7a</span>
+              <span class="arch-badge mono" data-size>32-bit</span>
+            </div>
+            <p>Older 32-bit Android smartphones and tablets</p>
+            <span class="arch-cta">Download APK →</span>
+          </a>
+
+          <a href="https://github.com/Endiq-jar/CurtleLauncher/releases" target="_blank" rel="noopener noreferrer" class="arch-card">
+            <div class="arch-top">
+              <span class="arch-name mono">x86_64</span>
+              <span class="arch-badge mono" data-size>Desktop / Emu</span>
+            </div>
+            <p>Chromebooks, Windows Subsystem for Android &amp; 64-bit emulators</p>
+            <span class="arch-cta">Download APK →</span>
+          </a>
+        </div>
+
+        <div class="source-bar">
+          <a href="https://github.com/Endiq-jar/CurtleLauncher/releases" target="_blank" rel="noopener noreferrer" class="mc-btn">
+            <span>All GitHub Releases</span>
+          </a>
+          <div class="clone-wrap">
+            <code class="clone-box mono" id="cloneText">git clone https://github.com/Endiq-jar/CurtleLauncher.git</code>
+            <button class="copy-btn mono" id="copyCloneBtn" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-border" id="faq">
+      <div class="container faq-container">
+        <div class="section-head">
+          <span class="section-label mono">06 / FAQ</span>
+          <h2>Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Who made Curtle Launcher?</summary>
+            <p>Curtle Launcher is a collaboration between <strong>VivxKumar07</strong> (Cubiq Launcher) and <strong>Endiq / Endiq-jar</strong> (Turtle Launcher).</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is it free and open-source?</summary>
+            <p>Yes. Curtle Launcher is licensed under <strong>GNU General Public License v3.0 (GPL-3.0)</strong> with full source code on GitHub.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which Java versions and mod loaders are supported?</summary>
+            <p>Java 8, 17, 21, and 25 runtimes alongside Fabric, Quilt, Forge, NeoForge, and Cleanroom.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is Shizuku or root required?</summary>
+            <p>No. Shizuku/Sui is completely optional and only adds extra conveniences like one-tap permissions, process priority adjustments, and Android 14+ phantom-process handling.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="logo.png" alt="Curtle Launcher" width="28" height="28" />
+        <span><strong>Curtle Launcher</strong> · By <a href="https://github.com/VivxKumar07" target="_blank" rel="noopener noreferrer">VivxKumar07</a> &amp; <a href="https://github.com/Endiq-jar" target="_blank" rel="noopener noreferrer">Endiq</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Endiq-jar/CurtleLauncher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Endiq-jar/CurtleLauncher/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/Endiq-jar/CurtleLauncher/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+    <div class="container footer-note">
+      Not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
